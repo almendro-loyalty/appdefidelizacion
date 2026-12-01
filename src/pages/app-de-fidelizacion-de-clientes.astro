@@ -1,0 +1,75 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Lista from '../components/Lista.astro';
+import Transicion from '../components/Transicion.astro';
+import Almendro from '../components/Almendro.astro';
+const pasos = [
+  { name: 'Escribe tu premio en una frase', text: 'Algo que tu cliente ya compra y que se entienda sin explicar: «a la octava visita, tu corte va por nuestra cuenta».' },
+  { name: 'Arma la tarjeta', text: 'Ponle tu logo, tus colores, el premio y cuántos sellos lleva. Mide cuánto tardas.' },
+  { name: 'Guárdala tú primero', text: 'Escanea el código con tu celular y comprueba que la tarjeta quede guardada sin descargar ninguna app.' },
+  { name: 'Pon el código a la vista', text: 'Imprímelo y déjalo junto a la caja, a la altura de la mano de tu cliente.' },
+  { name: 'Ofrécela al cobrar', text: 'Que todo el equipo diga la misma frase corta cada vez que cobra.' },
+  { name: 'Revisa quién volvió', text: 'Después de unas semanas, mira quién regresó y quién dejó de venir, y manda una notificación con una razón para volver.' },
+];
+const faq = [
+  { q: '¿Qué es una app de fidelización de clientes?', a: 'Es una herramienta para que tus clientes vuelvan: guarda sus visitas, les da un premio al llegar a la meta y te deja ver quién regresa y quién dejó de venir.' },
+  { q: '¿Mi cliente tiene que descargar una app?', a: 'No tiene por qué. Hay tarjetas que el cliente guarda en Apple Wallet o Google Wallet sin descargar nada. Pruébalo tú con tu celular antes de elegir.' },
+  { q: '¿Y si ya tengo tarjetas de lealtad de papel?', a: 'Empieza con la digital para los clientes nuevos y ofrece pasar los sellos de la tarjeta de papel a quien la traiga. Así nadie pierde lo que juntó.' },
+];
+---
+<Guia
+  title="App de fidelización de clientes: qué revisar"
+  description="App de fidelización de clientes para negocios pequeños: tarjeta en el celular sin descargar nada, sello con un toque, quién vuelve y notificaciones."
+  path="/app-de-fidelizacion-de-clientes/"
+  n={5}
+  carpeta="Que vuelvan"
+  h1="App de fidelización de clientes: la carpeta «Que vuelvan»"
+  pasosTitulo="Cómo poner a funcionar tu tarjeta en una semana"
+  pasos={pasos}
+  faq={faq}
+  sticky
+>
+  <p slot="lead" class="lead">Las otras carpetas te ayudan a cobrar, agendar, contar y publicar. Esta hace algo distinto: que el cliente que ya te compró vuelva. Una app de fidelización de clientes convierte la tarjeta de lealtad de papel en una tarjeta en el celular, que no se pierde y que te dice quién regresa.</p>
+
+  <h2>Qué hace una app de fidelización</h2>
+  <p>Registra cada visita o compra de tu cliente en una tarjeta y le da un premio cuando completa la meta. La versión de papel hace lo mismo, pero se queda en otra cartera, se moja y no te deja ningún dato. La versión en el celular vive donde tu cliente siempre la lleva y te enseña quién vuelve, cada cuánto y quién dejó de venir.</p>
+  <p>Para un negocio pequeño, lo más práctico es la tarjeta de sellos: el cliente ve cuánto le falta y tú no tienes que calcular nada en caja.</p>
+
+  <h2>Qué revisar antes de elegir</h2>
+  <Lista titulo="Lo que tiene que tener la app de «Que vuelvan»" items={[
+    { t: 'Sin descargar nada.', d: 'Que tu cliente guarde la tarjeta en Apple Wallet o Google Wallet sin instalar ninguna app.' },
+    { t: 'Sello con un toque.', d: 'Que en caja se registre la visita sin frenar la fila.' },
+    { t: 'Quién vuelve.', d: 'Un reporte de quién regresó, cuántas veces y quién dejó de venir.' },
+    { t: 'Notificaciones.', d: 'Que puedas mandar un mensaje cuando quieres que el cliente vuelva.' },
+    { t: 'Tu marca.', d: 'Tu logo, tus colores y tu premio en la tarjeta.' },
+    { t: 'Prueba antes de pagar.', d: 'Cuántos días dura y si te piden tarjeta de crédito para empezar.' },
+    { t: 'Lo que no hace.', d: 'Pide que te digan con claridad qué no incluye, para que no te enteres después.' },
+  ]} />
+
+  <Transicion campaign="transicion" titulo="Por qué tu tarjeta tiene que vivir en el celular" />
+
+  <h2>El premio: que se quiera y que se alcance</h2>
+  <ul>
+    <li><b>Que se quiera.</b> Lo más seguro es regalar lo que tu cliente ya compra.</li>
+    <li><b>Que se alcance.</b> Si la meta está muy lejos, el cliente deja de contar. Piensa cada cuánto vuelve hoy tu cliente frecuente.</li>
+    <li><b>Que lo puedas pagar.</b> Compara lo que te cuesta el premio con lo que te dejan las visitas para ganarlo.</li>
+  </ul>
+  <p class="nota-ej">Ejemplo de la cuenta, en tu moneda y con números inventados:</p>
+  <p>Si cada visita te deja 40 y el premio te cuesta 25, una tarjeta de 8 visitas te deja 8 × 40 = 320 antes de regalar 25.</p>
+
+  <h2>Errores que vemos seguido</h2>
+  <ul>
+    <li><b>Nadie la ofrece.</b> Si el equipo no la menciona al cobrar, el cliente nunca se entera.</li>
+    <li><b>La meta es eterna.</b> Mejor una tarjeta corta que se completa que una larga que se olvida.</li>
+    <li><b>Mensajes de más.</b> Una notificación con una razón concreta vale más que muchas sin razón.</li>
+  </ul>
+
+  <Fragment slot="despues">
+    <h2>La carpeta de al lado</h2>
+    <p>Sellar ocurre al cobrar, así que revisa que no complique tus <a href="/apps-para-cobrar/">apps para cobrar</a>. Si trabajas con citas, tus <a href="/apps-para-agendar-citas/">apps para agendar citas</a> hacen que el cliente llegue; la tarjeta hace que vuelva. Y para ver todas tus carpetas juntas, regresa a <a href="/">la pantalla de inicio</a>.</p>
+  </Fragment>
+
+  <Fragment slot="abajo">
+    <Almendro campaign="transicion" ampliada />
+  </Fragment>
+</Guia>

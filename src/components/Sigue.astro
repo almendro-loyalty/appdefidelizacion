@@ -1,0 +1,15 @@
+---
+import { GUIAS } from '../data/site';
+interface Props { path: string }
+const { path } = Astro.props;
+const items = GUIAS.filter((g) => g.href !== path);
+---
+<nav class="sigue" aria-label="Otras carpetas">
+  <h2>Otras carpetas de tu pantalla</h2>
+  <ul class="apps">
+    {items.map((x) => (
+      <li><a href={x.href}><span class="ico" aria-hidden="true">{x.ic.map((c) => <i class={c}></i>)}</span><span class="globito" aria-hidden="true">{x.n}</span><b>{x.t}</b><span class="sd">{x.d}</span></a></li>
+    ))}
+  </ul>
+  <p><a href="/">Vuelve a la pantalla de inicio</a> y arma la tuya.</p>
+</nav>

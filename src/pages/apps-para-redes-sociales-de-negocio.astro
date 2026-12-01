@@ -1,0 +1,73 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Lista from '../components/Lista.astro';
+const pasos = [
+  { name: 'Elige una o dos redes', text: 'Quédate con las redes donde ya te buscan tus clientes. Es mejor publicar bien en una que mal en cuatro.' },
+  { name: 'Arma tu kit de tres apps', text: 'Una para editar fotos y videos, una para diseñar textos e imágenes y, si la necesitas, una para programar. Prueba cada una con una publicación real.' },
+  { name: 'Haz un lote de publicaciones', text: 'Un día a la semana, toma fotos, escribe y deja listas las publicaciones de los siguientes días.' },
+  { name: 'Prográmalas', text: 'Deja programado el lote y revisa al día siguiente que se haya publicado a la hora correcta.' },
+  { name: 'Ordena tus mensajes', text: 'Elige una hora al día para contestar mensajes y usa respuestas guardadas para las preguntas de siempre.' },
+  { name: 'Mira qué funcionó', text: 'Al final del mes, revisa qué publicaciones trajeron más mensajes o visitas, no solo más reacciones, y repite eso.' },
+];
+const faq = [
+  { q: '¿Qué apps necesito para las redes de mi negocio?', a: 'Para empezar, tres tareas: editar fotos y videos, diseñar textos sobre imagen y, si publicas seguido, programar. Muchas veces la propia red ya trae parte de eso; revisa antes de instalar otra app.' },
+  { q: '¿Cada cuánto publico?', a: 'Con la frecuencia que puedas sostener. Un ritmo constante que cumples vale más que una semana intensa y un mes en silencio.' },
+  { q: '¿Necesito pagar una app de diseño?', a: 'No necesariamente. Prueba primero las funciones sin costo y paga solo si te falta algo que usas cada semana. Revisa qué incluye cada plan antes de suscribirte.' },
+];
+---
+<Guia
+  title="Apps para redes sociales de negocio: qué revisar"
+  description="Apps para redes sociales de negocio: editar fotos y video, diseñar, programar publicaciones y ordenar mensajes desde el celular. Qué revisar en cada una."
+  path="/apps-para-redes-sociales-de-negocio/"
+  n={4}
+  carpeta="Redes"
+  h1="Apps para redes sociales de negocio: publica sin vivir en el celular"
+  pasosTitulo="Cómo armar tu rutina de redes en una semana"
+  pasos={pasos}
+  faq={faq}
+>
+  <p slot="lead" class="lead">Las redes son la vitrina de tu negocio, pero no pueden ser tu trabajo de tiempo completo. Esta carpeta junta las apps que te ayudan a tomar buenas fotos, escribir rápido, programar y contestar mensajes, para que publiques bien y vuelvas a atender.</p>
+
+  <h2>Las cuatro tareas de esta carpeta</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Tarea</th><th>Qué hace la app</th><th>Pregunta clave</th></tr></thead>
+    <tbody>
+      <tr><td>Editar</td><td>Recorta, ilumina y ajusta fotos y videos en el celular.</td><td>¿Exporta sin marca de agua y en el tamaño que pide tu red?</td></tr>
+      <tr><td>Diseñar</td><td>Pone textos, precios o avisos sobre una imagen con plantillas.</td><td>¿Puedo guardar mis colores y mi tipografía para no empezar de cero?</td></tr>
+      <tr><td>Programar</td><td>Deja publicaciones listas para que salgan a la hora que elijas.</td><td>¿Publica sola o solo me manda un recordatorio?</td></tr>
+      <tr><td>Contestar</td><td>Junta los mensajes y guarda respuestas para lo de siempre.</td><td>¿Veo los mensajes de mis redes en un solo lugar?</td></tr>
+    </tbody>
+  </table></div>
+  <p>Antes de instalar algo nuevo, revisa qué trae ya la red que usas. Muchas veces la programación o las respuestas guardadas vienen incluidas y solo hay que activarlas.</p>
+
+  <h2>Qué revisar antes de instalar</h2>
+  <Lista items={[
+    { t: 'Funciona en tu celular.', d: 'Que no se trabe con videos y que no te pida un equipo más nuevo del que tienes.' },
+    { t: 'Exporta limpio.', d: 'Sin marca de agua y en los formatos vertical y cuadrado.' },
+    { t: 'Guarda tu marca.', d: 'Tus colores, tu logo y tu tipografía listos en cada diseño.' },
+    { t: 'Programa de verdad.', d: 'Que publique sola, no que solo te recuerde publicar.' },
+    { t: 'Bandeja única.', d: 'Mensajes de tus redes en un solo lugar, con respuestas guardadas.' },
+    { t: 'Números que importan.', d: 'Que te diga qué publicación trajo mensajes o visitas, no solo reacciones.' },
+    { t: 'Varias personas sin tu clave.', d: 'Si alguien del equipo publica, que tenga su propio acceso.' },
+  ]} />
+
+  <h2>Tu perfil, como una pantalla de inicio</h2>
+  <p>Tu perfil es lo primero que ve un cliente nuevo. Antes de pensar en apps, revisa que tenga lo básico: qué vendes en una frase, dónde estás o a dónde entregas, tu horario y un solo link principal. Ese link es el que más trabaja: puede llevar a tu agenda, a tu forma de pago o a tu tarjeta de lealtad.</p>
+  <p>Si usas un link con varios botones, pon arriba lo que más quieres que pase: apartar una cita, hacer un pedido o guardar la tarjeta para que vuelva.</p>
+
+  <h2>Fotos que venden, con el celular</h2>
+  <p>No necesitas un estudio. Busca luz de ventana, limpia el lente, apoya el celular para que no se mueva y toma la foto a la altura del producto. Haz varias y quédate con la mejor. Una foto clara de tu producto, de tu local o de tus manos trabajando dice más que un diseño lleno de texto.</p>
+
+  <h2>Errores que vemos seguido</h2>
+  <ul>
+    <li><b>Una app para cada cosa.</b> Si para publicar abres cinco apps, vas a dejar de publicar. Tres bien elegidas bastan.</li>
+    <li><b>Medir solo reacciones.</b> Lo que paga la renta son los mensajes, las citas y las visitas.</li>
+    <li><b>Contestar a cualquier hora.</b> Elige horarios para mensajes y avísalo en tu perfil.</li>
+    <li><b>Prestar tu clave.</b> Si alguien te ayuda, que tenga su propio acceso.</li>
+  </ul>
+
+  <Fragment slot="despues">
+    <h2>La carpeta de al lado</h2>
+    <p>Tus redes son la puerta; lo que pasa después vive en otras carpetas. Pon en tu perfil el link de tus <a href="/apps-para-agendar-citas/">apps para agendar citas</a> o de tus <a href="/apps-para-cobrar/">apps para cobrar</a>. Y al cliente que llegó por una publicación, dale una razón para volver con la <a href="/app-de-fidelizacion-de-clientes/">app de fidelización de clientes</a>.</p>
+  </Fragment>
+</Guia>

@@ -1,0 +1,11 @@
+---
+// Lista «lo que debe tener la app», en cuadritos redondeados (motivo de la marca).
+interface Props { items: { t: string; d?: string }[]; titulo?: string }
+const { items, titulo = 'Lo que tiene que tener la app' } = Astro.props;
+---
+<div class="lista">
+  <p class="lista-t">{titulo}</p>
+  <ul>
+    {items.map((x) => <li><label><input type="checkbox"><span><b>{x.t}</b>{x.d && <> {x.d}</>}</span></label></li>)}
+  </ul>
+</div>

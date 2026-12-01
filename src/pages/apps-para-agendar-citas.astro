@@ -1,0 +1,101 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Lista from '../components/Lista.astro';
+const pasos = [
+  { name: 'Haz tu menú de servicios', text: 'Escribe cada servicio con su duración real, no la ideal, y cuánto tiempo necesitas entre uno y otro.' },
+  { name: 'Marca tus horarios', text: 'Anota tus días y horas de trabajo, tus descansos y los días que ya sabes que no vas a estar.' },
+  { name: 'Cárgalo en la app', text: 'Pasa servicios y horarios a la app de prueba. Si algo de tu lista no se puede poner, anótalo: es una casilla vacía.' },
+  { name: 'Aparta como cliente', text: 'Abre tu link desde otro celular y aparta una cita. Cuenta los toques y fíjate qué datos te pide.' },
+  { name: 'Espera el recordatorio', text: 'Aparta una cita para el día siguiente y revisa que llegue el recordatorio, a qué hora y con qué texto.' },
+  { name: 'Cancela y mueve', text: 'Desde el lado del cliente, cancela una cita y mueve otra. Comprueba que tu agenda se libere sola.' },
+  { name: 'Úsala una semana', text: 'Manda tu link a tus clientes de siempre durante una semana y cuenta cuántos apartaron solos.' },
+];
+const faq = [
+  { q: '¿Mis clientes tienen que descargar una app para apartar?', a: 'No debería ser necesario. Lo más práctico es un link que el cliente abre en su navegador. Pruébalo desde un celular que no sea el tuyo.' },
+  { q: '¿Qué hago con los clientes que no llegan?', a: 'Un recordatorio antes de la cita ayuda a que avisen. Si te pasa seguido, revisa si la app permite pedir un anticipo para apartar.' },
+  { q: '¿Puedo seguir recibiendo citas por mensaje?', a: 'Sí, pero anótalas en la misma app. Si tienes unas citas en la app y otras en tus mensajes, tarde o temprano se te cruzan.' },
+  { q: '¿Sirve si trabajo a domicilio?', a: 'Sí, si la app guarda la dirección y te deja tiempo de traslado entre citas. Revisa esa casilla antes de elegir.' },
+];
+---
+<Guia
+  title="Apps para agendar citas: cómo elegir la tuya"
+  description="Apps para agendar citas desde el celular: link para apartar, recordatorios, cancelaciones, anticipos y agenda por persona. Qué revisar antes de usar una."
+  path="/apps-para-agendar-citas/"
+  n={2}
+  carpeta="Agendar"
+  h1="Apps para agendar citas: tu agenda, sin mensajes de ida y vuelta"
+  pasosTitulo="Cómo probar una app para agendar citas"
+  pasos={pasos}
+  faq={faq}
+>
+  <p slot="lead" class="lead">«¿Tienes hora el jueves?» «A las 4.» «¿Y a las 5?» Si tu día se va en esa conversación, esta carpeta es para ti. Una app para agendar citas le deja a tu cliente apartar solo, le recuerda que tiene cita y te enseña el día completo de un vistazo.</p>
+
+  <h2>Qué hace una app para agendar citas</h2>
+  <p>Publica tus horarios libres en un link. Tu cliente lo abre, elige servicio, día y hora, y la cita aparece en tu agenda sin que tú escribas nada. Antes de la cita, la app le manda un recordatorio. Si el cliente necesita cancelar o mover, lo hace él mismo, dentro de las reglas que tú pusiste.</p>
+  <p>Les sirve a salones, barberías, estudios de uñas y pestañas, consultorios, entrenadores, clases, talleres mecánicos y cualquier negocio que trabaje con horas. También a quien trabaja a domicilio, si la app sabe manejar traslados.</p>
+
+  <h2>Qué revisar antes de instalar</h2>
+  <Lista items={[
+    { t: 'Link para apartar.', d: 'Que el cliente aparte desde su celular sin descargar nada y sin crear una cuenta larga.' },
+    { t: 'Recordatorio automático.', d: 'Cuánto tiempo antes llega, por qué medio y si puedes cambiar el texto.' },
+    { t: 'Duración por servicio.', d: 'Que cada servicio ocupe el tiempo que de verdad dura.' },
+    { t: 'Tiempo entre citas.', d: 'Para limpiar, preparar o llegar al siguiente domicilio.' },
+    { t: 'Tus descansos y días libres.', d: 'Que puedas bloquear horas y días sin borrar tu horario.' },
+    { t: 'Cancelar y mover.', d: 'Que el cliente lo haga solo, con tus reglas, y que el hueco se libere.' },
+    { t: 'Anticipo opcional.', d: 'Si lo necesitas, cómo se cobra y qué pasa si el cliente cancela.' },
+    { t: 'Agenda por persona.', d: 'Si trabajas con equipo, que cada quien tenga su agenda.' },
+  ]} />
+
+  <h2>Las reglas de tu agenda</h2>
+  <p>Una agenda en línea sin reglas es una invitación al caos. Estas son las que conviene definir antes de abrir tu link:</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Regla</th><th>Pregunta que te haces</th></tr></thead>
+    <tbody>
+      <tr><td>Anticipación mínima</td><td>¿Acepto citas para dentro de una hora o necesito avisar con más tiempo?</td></tr>
+      <tr><td>Anticipación máxima</td><td>¿Hasta cuántas semanas hacia adelante dejo apartar?</td></tr>
+      <tr><td>Cancelación</td><td>¿Hasta cuántas horas antes se puede cancelar sin perder el anticipo?</td></tr>
+      <tr><td>Citas seguidas</td><td>¿Cuántas citas largas aguanto seguidas sin un descanso?</td></tr>
+      <tr><td>Clientes nuevos</td><td>¿Los dejo apartar cualquier servicio o primero una valoración?</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Qué cambia según cómo atiendes</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Cómo atiendes</th><th>Lo que más pesa</th></tr></thead>
+    <tbody>
+      <tr><td>En un local, con varias personas</td><td>Que el cliente elija con quién se atiende y que cada agenda respete su horario.</td></tr>
+      <tr><td>Tú sola o solo</td><td>Que la app te deje bloquear tiempo personal y ver el día en una pantalla.</td></tr>
+      <tr><td>A domicilio</td><td>Dirección en cada cita y tiempo de traslado entre una y otra.</td></tr>
+      <tr><td>Clases o grupos</td><td>Cupo por horario y lista de espera si se llena.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>¿Vale la pena? Haz tu cuenta</h2>
+  <p>La pregunta no es cuánto cuesta la app, sino cuánto te cuestan los huecos. Ejemplo con números inventados, en tu moneda:</p>
+  <p class="nota-ej">Ejemplo:</p>
+  <p>Si cada cita te deja 150 y en un mes pierdes 5 por clientes que no llegaron ni avisaron, son 5 × 150 = 750 que no entraron. Suma el tiempo que pasas contestando mensajes para acomodar citas. Si la app te recupera aunque sea una parte de eso, compárala con lo que cuesta al mes. Durante un mes, anota tus huecos reales: ese es tu número.</p>
+
+  <h2>Cómo pasar a tus clientes a la app</h2>
+  <ul>
+    <li><b>Pon el link donde ya te buscan.</b> En tu perfil de redes, en tu respuesta automática de mensajes y en un cartel junto a la caja.</li>
+    <li><b>Contesta con el link.</b> Cuando alguien te pida cita por mensaje, respóndele con el link y una frase amable. A la tercera, ya aparta solo.</li>
+    <li><b>Explica tu regla de cancelación desde el principio.</b> En palabras simples y en el mismo link.</li>
+    <li><b>No tengas dos agendas.</b> Si alguien aparta por teléfono, tú lo anotas en la app. Nunca en la libreta.</li>
+  </ul>
+
+  <h2>Qué mensaje mandar con el recordatorio</h2>
+  <p>El recordatorio es un mensaje corto, pero dice mucho de tu negocio. Que tenga lo justo: tu nombre o el de tu negocio, el día y la hora, el servicio, la dirección si hace falta y una forma fácil de cancelar o mover. Si pides algo especial, como llegar unos minutos antes o venir con el cabello limpio, dilo ahí mismo. Evita los mensajes largos llenos de reglas: el cliente los lee por encima y se le pasa lo importante. Y si la app te deja mandar un segundo mensaje después de la cita, úsalo para dar las gracias e invitar a apartar la siguiente.</p>
+
+  <h2>Errores que vemos seguido</h2>
+  <ul>
+    <li><b>Pedir demasiados datos.</b> Nombre y número suelen bastar. Cada campo extra es un cliente que se cansa.</li>
+    <li><b>Abrir toda la agenda sin descansos.</b> La app te llena el día tal como la configuraste.</li>
+    <li><b>Duraciones optimistas.</b> Si un servicio dura una hora con todo y cobro, no lo pongas de 45 minutos.</li>
+    <li><b>No probar el recordatorio.</b> Es la función que más te ahorra; pruébala antes de confiar en ella.</li>
+  </ul>
+
+  <Fragment slot="despues">
+    <h2>La carpeta de al lado</h2>
+    <p>Si cobras anticipos, revisa <a href="/apps-para-cobrar/">apps para cobrar</a> con link de pago. Para que tu link de citas se vea, lee <a href="/apps-para-redes-sociales-de-negocio/">apps para redes sociales de negocio</a>. Y el recordatorio hace que el cliente llegue hoy; que regrese el mes próximo es trabajo de la <a href="/app-de-fidelizacion-de-clientes/">app de fidelización de clientes</a>.</p>
+  </Fragment>
+</Guia>

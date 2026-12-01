@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import Transicion from '../components/Transicion.astro';
+import { GUIAS } from '../data/site';
+const tareas = GUIAS.map((g) => ({ k: g.href, n: g.carpeta }));
+const modos = [
+  { k: 'local', n: 'En local o puesto' },
+  { k: 'cita', n: 'Con cita' },
+  { k: 'casa', n: 'A domicilio o en línea' },
+];
+const quien = [
+  { k: 'solo', n: 'Solo yo' },
+  { k: 'equipo', n: 'Mi equipo también' },
+];
+const hero = GUIAS.filter((g) => g.n !== 4);
+---
+<Base
+  title="Apps para negocios pequeños, por tarea | Pantalla de Inicio"
+  description="Apps para negocios pequeños, ordenadas por tarea: cobrar, agendar citas, inventario, redes y que tus clientes vuelvan. Qué revisar en cada una."
+  path="/"
+  sticky
+>
+  <section class="hero">
+    <div class="hero-in">
+      <div class="txt">
+        <p class="kicker">Tu negocio cabe en una pantalla</p>
+        <h1>Apps para negocios pequeños, ordenadas por lo que necesitas hacer</h1>
+        <p>Cobrar, agendar, contar lo que tienes, publicar y lograr que tus clientes vuelvan. Ordena tu celular por carpetas, como tu pantalla de inicio, y revisa en cada una qué tiene que traer la app antes de instalarla. Sin precios de terceros y sin vender ninguna marca.</p>
+        <a class="btn" href="#arma">Arma tu pantalla</a>
+      </div>
+      <div class="tel" aria-label="Pantalla de ejemplo con cuatro carpetas">
+        <div class="tel-bar" aria-hidden="true"><span>9:41</span><span>● ● ●</span></div>
+        <div class="tel-grid">
+          {hero.map((g) => (
+            <a class={g.n === 5 ? 'carp hot' : 'carp'} href={g.href}>
+              <span class="caja" aria-hidden="true">{g.ic.map((c) => <i class={c}></i>)}</span>
+              {g.n === 5 && <span class="globito" aria-hidden="true">{g.n}</span>}
+              <span>{g.carpeta}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool" id="arma" aria-labelledby="arma-h">
+    <h2 id="arma-h">Arma tu pantalla</h2>
+    <p>Marca qué haces desde el celular, cómo atiendes y quién lo usa. Te armamos las carpetas con lo que tiene que traer la app de cada una. Toca una carpeta para abrirla. Todo corre en tu navegador: no guardamos nada.</p>
+    <form id="fp" novalidate>
+      <fieldset>
+        <legend>¿Qué haces desde el celular?</legend>
+        <div class="ops">{tareas.map((t) => <label class="op"><input type="checkbox" name="t" value={t.k} checked><span>{t.n}</span></label>)}</div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Cómo atiendes?</legend>
+        <div class="ops">{modos.map((t, i) => <label class="op"><input type="radio" name="modo" value={t.k} checked={i === 0}><span>{t.n}</span></label>)}</div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Quién usa el celular del negocio?</legend>
+        <div class="ops">{quien.map((t, i) => <label class="op"><input type="radio" name="quien" value={t.k} checked={i === 0}><span>{t.n}</span></label>)}</div>
+      </fieldset>
+      <button type="submit" class="btn">Arma mi pantalla</button>
+    </form>
+    <div id="res" hidden aria-live="polite">
+      <p class="res-t" id="r-t"></p>
+      <div class="t-grid">
+        <div class="tel">
+          <div class="tel-bar" aria-hidden="true"><span>9:41</span><span>● ● ●</span></div>
+          <div class="tel-grid" id="r-tel"></div>
+        </div>
+        <div class="abierta" id="r-ab"></div>
+      </div>
+    </div>
+  </section>
+
+  <Transicion campaign="arma-tu-pantalla" titulo="La carpeta «Que vuelvan», resuelta en el celular de tu cliente" id="transicion" oculto>
+    <p slot="dato" class="dato" id="t-dato"></p>
+  </Transicion>
+
+  <div class="sep" role="presentation"></div>
+
+  <article class="prosa">
+    <h2>Las apps para negocios pequeños, por carpeta</h2>
+    <p>Si llevas el negocio desde el celular, ya sabes el problema: tienes apps para todo y ninguna en su lugar. La idea de esta pantalla es sencilla. Primero decides qué tarea quieres resolver; después buscas la app que la hace bien. Al revés, terminas con cinco apps que hacen lo mismo y ninguna que te avise cuando se acaba el producto.</p>
+    <ul class="apps">
+      {GUIAS.map((g) => (
+        <li><a href={g.href}><span class="ico" aria-hidden="true">{g.ic.map((c) => <i class={c}></i>)}</span><span class="globito" aria-hidden="true">{g.n}</span><b>{g.t}</b><span class="sd">{g.d}</span></a></li>
+      ))}
+    </ul>
+
+    <h2>Tres reglas antes de instalar cualquier app de negocio</h2>
+    <ol>
+      <li><b>Pruébala un día normal.</b> No en domingo con calma: en el día de más trabajo. Si te frena ahí, no te sirve.</li>
+      <li><b>Pregunta cómo te llevas tus datos.</b> Clientes, ventas, citas, fotos. Si un día te cambias, ¿puedes descargarlos en un archivo? Si no, ya sabes.</li>
+      <li><b>Suma lo que cuesta de verdad.</b> Mensualidad, comisiones, usuarios extra y lo que se cobra aparte. Compara el total del año en tu moneda, no la cifra grande del anuncio.</li>
+    </ol>
+    <p>¿Por dónde empiezo? Si todavía cobras con efectivo y transferencias anotadas en una libreta, empieza por <a href="/apps-para-cobrar/">apps para cobrar</a>. Si tu negocio vive de citas, por <a href="/apps-para-agendar-citas/">apps para agendar citas</a>. Y si ya vendes bien y lo que quieres es que el cliente regrese, ve directo a la <a href="/app-de-fidelizacion-de-clientes/">app de fidelización de clientes</a>.</p>
+  </article>
+
+  <Almendro campaign="home" />
+</Base>
+
+<script>
+const D: Record<string, { n: string; ic: string[]; b: string[]; local?: string[]; cita?: string[]; casa?: string[]; equipo?: string[] }> = {
+  '/apps-para-cobrar/': { n: 'Cobrar', ic: ['c1', 'c2', 'c3', 'd'],
+    b: ['Te dice cuánto cobra por cada venta antes de que firmes.', 'Te dice en cuántos días llega el dinero a tu cuenta.', 'Le manda un comprobante al cliente.', 'Te enseña los cobros del día en una lista.', 'Pide una segunda clave o tu huella para entrar.'],
+    local: ['Cobra con QR o con un lector conectado al celular.'], cita: ['Cobra un anticipo con un link antes de la cita.'], casa: ['Manda un link de pago por mensaje.'], equipo: ['Cada persona entra con su propio usuario.'] },
+  '/apps-para-agendar-citas/': { n: 'Agendar', ic: ['c2', 'c5', 'c1', 'c3'],
+    b: ['Tu cliente aparta desde un link, sin llamarte.', 'Manda un recordatorio antes de la cita.', 'Respeta tus horarios y tus descansos.', 'Ves el día completo en una sola pantalla.'],
+    local: ['Turnos o lugares por horario, si los usas.'], cita: ['Duración distinta para cada servicio.'], casa: ['Guarda la dirección y te deja tiempo para llegar.'], equipo: ['Una agenda por persona.'] },
+  '/apps-para-inventario/': { n: 'Inventario', ic: ['c3', 'c1', 'c2', 'd'],
+    b: ['Escanea códigos con la cámara.', 'Te avisa cuando algo llega al mínimo.', 'Funciona sin señal y se pone al día después.', 'Exporta a una hoja de cálculo.'],
+    local: ['Descuenta sola con cada venta.'], cita: ['Lleva los insumos que gastas en cada servicio.'], casa: ['Aparta lo que ya vendiste en línea.'], equipo: ['Registra quién movió qué.'] },
+  '/apps-para-redes-sociales-de-negocio/': { n: 'Redes', ic: ['c5', 'c3', 'd', 'c1'],
+    b: ['Programas las publicaciones de la semana.', 'Editas fotos y videos en el celular.', 'Respondes mensajes desde una sola bandeja.', 'Ves qué publicación trajo más mensajes.'],
+    local: ['Publicas tu horario y cómo llegar.'], cita: ['Pones tu link para agendar en el perfil.'], casa: ['Pones tu link de pedidos o de pago en el perfil.'], equipo: ['Varias personas publican sin compartir tu clave.'] },
+  '/app-de-fidelizacion-de-clientes/': { n: 'Que vuelvan', ic: ['c5', 'c1', 'c2', 'c3'],
+    b: ['Tu cliente guarda la tarjeta en su celular, sin descargar ninguna app.', 'Sellas con un toque.', 'Ves quién vuelve y quién dejó de venir.', 'Mandas una notificación cuando quieres que vuelva.', 'Un premio que se entiende en una frase.'],
+    equipo: ['Cualquiera del equipo sella sin usar tu clave.'] },
+};
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const f = $('#fp') as HTMLFormElement, res = $('#res'), tel = $('#r-tel'), ab = $('#r-ab'), trans = $('#transicion');
+let sel: Record<string, string[]> = {};
+function abrir(k: string) {
+  const c = D[k], its = sel[k];
+  ab.innerHTML = `<h3><span class="globito">${its.length}</span>${c.n}</h3><ul>${its.map((x, i) => `<li><label><input type="checkbox" data-c="${i}"><span>${x}</span></label></li>`).join('')}</ul><p class="cuenta"></p><a href="${k}">Lee la guía de la carpeta «${c.n}» →</a>`;
+  tel.querySelectorAll('.carp').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.k === k)));
+  cuenta();
+}
+function cuenta() {
+  const t = ab.querySelectorAll('input').length, on = ab.querySelectorAll('input:checked').length;
+  (ab.querySelector('.cuenta') as HTMLElement).textContent = `${on} de ${t} revisadas.`;
+}
+function armar(e?: Event) {
+  e && e.preventDefault();
+  const fd = new FormData(f), modo = String(fd.get('modo')), quien = String(fd.get('quien'));
+  let ks = fd.getAll('t').map(String);
+  if (!ks.length) ks = ['/app-de-fidelizacion-de-clientes/'];
+  sel = {};
+  let total = 0;
+  tel.innerHTML = ks.map((k) => {
+    const c = D[k];
+    const its = [...c.b, ...((c as any)[modo] || []), ...(quien === 'equipo' ? c.equipo || [] : [])];
+    sel[k] = its; total += its.length;
+    return `<button type="button" class="carp" data-k="${k}" aria-pressed="false"><span class="caja" aria-hidden="true">${c.ic.map((x) => `<i class="${x}"></i>`).join('')}</span><span class="globito" aria-label="${its.length} cosas que revisar">${its.length}</span><span>${c.n}</span></button>`;
+  }).join('');
+  $('#r-t').textContent = `Tu pantalla: ${ks.length} ${ks.length === 1 ? 'carpeta' : 'carpetas'} y ${total} cosas que revisar`;
+  res.hidden = false;
+  abrir(ks[0]);
+  const fid = ks.includes('/app-de-fidelizacion-de-clientes/');
+  $('#t-dato').textContent = fid
+    ? `Tu carpeta «Que vuelvan» tiene ${sel['/app-de-fidelizacion-de-clientes/'].length} cosas que revisar. Tres no las puede hacer una tarjeta de papel: vivir en el celular, ver quién vuelve y mandar una notificación.`
+    : 'Tu pantalla no tiene la carpeta «Que vuelvan». Es la que hace que el cliente que ya te compró regrese. Si un día la agregas, esto es lo que conviene revisar:';
+  trans.hidden = false;
+  if (e) res.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+f.addEventListener('submit', armar);
+tel.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('.carp') as HTMLElement | null; if (b) abrir(b.dataset.k!); });
+ab.addEventListener('change', cuenta);
+</script>

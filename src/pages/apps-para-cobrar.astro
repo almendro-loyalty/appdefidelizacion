@@ -1,0 +1,102 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Lista from '../components/Lista.astro';
+const pasos = [
+  { name: 'Anota cómo te pagan hoy', text: 'Durante una semana, apunta cuántos cobros recibes en efectivo, por transferencia y con tarjeta. Así sabes qué forma de cobro necesita resolver la app.' },
+  { name: 'Pide la lista de costos por escrito', text: 'A cada opción pídele, por escrito, la comisión por cobro, los cargos fijos, el costo del lector si lo hay y en cuántos días llega el dinero.' },
+  { name: 'Abre la cuenta con calma', text: 'Ten a la mano tu identificación y los datos de tu cuenta bancaria. Pregunta qué más te piden y cuánto tarda la aprobación antes de depender de la app.' },
+  { name: 'Hazte un cobro de prueba', text: 'Cóbrate a ti mismo o a alguien de confianza una cantidad pequeña con cada forma que vas a usar: link, QR o lector.' },
+  { name: 'Revisa a dónde llegó', text: 'Comprueba que el dinero llegó a tu cuenta, cuándo llegó y cuánto se descontó. Compara con lo que te dijeron por escrito.' },
+  { name: 'Devuelve un cobro', text: 'Haz una devolución de la prueba para saber cómo se hace y cuánto tarda en regresar el dinero.' },
+  { name: 'Cuadra el día', text: 'Al final de un día real, compara la lista de cobros de la app con tu cuenta bancaria. Si cuadra sin esfuerzo, encontraste tu app.' },
+];
+const faq = [
+  { q: '¿Cuánto cobran las apps para cobrar?', a: 'Depende de la app, del país y de la forma de cobro. No damos cifras porque cambian; pide la comisión por escrito y haz la cuenta con lo que vendes al mes.' },
+  { q: '¿Necesito un lector de tarjetas?', a: 'Solo si tus clientes pagan con tarjeta en persona y la app no cobra con el celular solo. Para cobrar a distancia basta con un link de pago o un código QR.' },
+  { q: '¿Es seguro cobrar desde el celular?', a: 'Revisa que la app pida una segunda clave o tu huella, que avise cada cobro y que tengas un número de soporte. Y nunca compartas tu clave con nadie, ni con tu equipo.' },
+  { q: '¿Me sirve si casi todos me pagan en efectivo?', a: 'Una app para cobrar no cambia el efectivo, pero puede servirte para anotar esos cobros y cuadrar el día. Revisa si permite registrar cobros en efectivo.' },
+];
+---
+<Guia
+  title="Apps para cobrar: link, QR o lector, qué revisar"
+  description="Apps para cobrar desde el celular: link de pago, QR, lector o transferencia. Qué revisar en comisiones, depósitos y seguridad antes de usar una."
+  path="/apps-para-cobrar/"
+  n={1}
+  carpeta="Cobrar"
+  h1="Apps para cobrar desde el celular, sin sorpresas"
+  pasosTitulo="Cómo probar una app para cobrar"
+  pasos={pasos}
+  faq={faq}
+>
+  <p slot="lead" class="lead">Cobrar es la carpeta que más abres en el día. Una buena app para cobrar te deja recibir el dinero como lo quiere pagar tu cliente y, al cerrar, te dice cuánto entró sin que tengas que sumar en una libreta. Aquí está qué revisar antes de instalarla.</p>
+
+  <h2>Las cuatro formas de cobrar con el celular</h2>
+  <p>No todas las apps para cobrar hacen lo mismo. Antes de comparar, decide cuál de estas formas necesitas. Puedes necesitar más de una.</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Forma</th><th>Cómo funciona</th><th>Te sirve si…</th></tr></thead>
+    <tbody>
+      <tr><td>Link de pago</td><td>Mandas un enlace por mensaje; el cliente paga desde su celular.</td><td>Vendes a domicilio, en línea o cobras anticipos.</td></tr>
+      <tr><td>Código QR</td><td>El cliente escanea un código en tu mostrador y paga.</td><td>Tienes un local o un puesto y quieres cobrar sin efectivo.</td></tr>
+      <tr><td>Lector conectado</td><td>Un aparato pequeño, unido al celular, lee la tarjeta del cliente.</td><td>Muchos clientes quieren pagar con tarjeta en persona.</td></tr>
+      <tr><td>Transferencia registrada</td><td>El cliente te transfiere y la app te ayuda a anotar y confirmar el pago.</td><td>Ya cobras así y lo que te falta es orden.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Si vendes en local y también por mensaje, busca una app que haga las dos cosas y que junte todo en la misma lista. Tener una app para el QR y otra para los links te obliga a sumar dos listas cada noche.</p>
+
+  <h2>Qué revisar antes de instalar</h2>
+  <p>Marca cada punto cuando lo hayas visto funcionar o lo tengas por escrito.</p>
+  <Lista items={[
+    { t: 'Comisión por cobro.', d: 'Cuánto te descuentan en cada venta y si cambia según la forma de pago.' },
+    { t: 'Cargos fijos.', d: 'Mensualidad, costo del lector, costo por retirar tu dinero o cualquier otro cargo.' },
+    { t: 'Cuándo llega el dinero.', d: 'En cuántos días hábiles llega a tu cuenta y si cobrar antes tiene costo.' },
+    { t: 'Comprobante para el cliente.', d: 'Que le llegue al cliente un comprobante por mensaje o por correo.' },
+    { t: 'Lista del día.', d: 'Que veas todos tus cobros del día en una pantalla, con el total.' },
+    { t: 'Devoluciones.', d: 'Cómo devuelves un cobro y cuánto tarda en regresar al cliente.' },
+    { t: 'Seguridad.', d: 'Segunda clave o huella para entrar y aviso por cada cobro.' },
+    { t: 'Soporte.', d: 'Por qué medio contestan, en qué horario y si es en tu idioma.' },
+  ]} />
+
+  <h2>La cuenta que tienes que hacer</h2>
+  <p>La comisión parece pequeña hasta que la multiplicas por un mes. Haz esta cuenta con tus números. El ejemplo usa números inventados, en tu moneda:</p>
+  <p class="nota-ej">Ejemplo:</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Concepto</th><th>Cuenta</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Ventas del mes con la app</td><td>—</td><td>20,000</td></tr>
+      <tr><td>Comisión de la opción A (3 %)</td><td>20,000 × 0.03</td><td>600</td></tr>
+      <tr><td>Comisión de la opción B (2 %) + cargo fijo de 150</td><td>20,000 × 0.02 + 150</td><td>550</td></tr>
+    </tbody>
+  </table></div>
+  <p>En el ejemplo, la opción con cargo fijo sale más barata. Si vendieras 5,000 al mes, la opción A costaría 150 y la B, 250: el orden se invierte. Por eso la cuenta se hace con tus ventas reales, no con las del anuncio.</p>
+
+  <h2>Qué cambia según cómo atiendes</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Cómo atiendes</th><th>Lo que más pesa</th></tr></thead>
+    <tbody>
+      <tr><td>Local o puesto</td><td>Rapidez en el mostrador: QR a la vista o lector listo, y que el cobro se confirme en segundos.</td></tr>
+      <tr><td>Con cita</td><td>Anticipos con link para apartar y el cobro del resto el día de la cita.</td></tr>
+      <tr><td>A domicilio</td><td>Links de pago por mensaje y cobro en la puerta sin cargar efectivo.</td></tr>
+      <tr><td>En línea</td><td>Links que no caduquen demasiado rápido y comprobante automático.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Errores que vemos seguido</h2>
+  <ul>
+    <li><b>Instalar tres apps «por si acaso».</b> Terminas con el dinero repartido y tres listas que sumar. Una o dos, bien elegidas.</li>
+    <li><b>No leer cuándo llega el dinero.</b> Si pagas a proveedores cada semana, unos días de diferencia importan.</li>
+    <li><b>Compartir la clave con el equipo.</b> Si alguien más cobra, busca una app con usuarios por persona.</li>
+    <li><b>Olvidar el comprobante.</b> El cliente que no recibe comprobante duda; el que lo recibe, vuelve tranquilo.</li>
+    <li><b>No probar una devolución.</b> El día que la necesites, no quieres aprender con el cliente enfrente.</li>
+  </ul>
+
+  <h2>Cómo cuadrar el día en dos minutos</h2>
+  <p>Al cerrar, abre la lista de cobros del día en la app y compárala con tres cosas: el efectivo de la caja, las transferencias que llegaron a tu cuenta y lo que dice tu libreta o tu app de ventas, si usas una. Si los totales coinciden, listo. Si no, busca primero los cobros cancelados o devueltos, que son los que más se olvidan. Hacerlo todos los días toma un par de minutos; hacerlo una vez al mes toma una tarde y casi nunca cuadra.</p>
+
+  <h2>Cómo comprobar lo que te dicen</h2>
+  <p>Todo lo que te prometan sobre comisiones, plazos y seguridad, pídelo por escrito o búscalo en los términos de la app. Si tienes dudas sobre si una empresa puede manejar pagos en tu país, pregunta en tu banco o en el regulador financiero de tu país. Y antes de mover mucho dinero, haz cobros pequeños hasta que confíes.</p>
+
+  <Fragment slot="despues">
+    <h2>La carpeta de al lado</h2>
+    <p>Si cobras anticipos, tu app para cobrar trabaja junto con tus <a href="/apps-para-agendar-citas/">apps para agendar citas</a>. Si vendes productos, cada cobro debería bajar tus existencias: lee <a href="/apps-para-inventario/">apps para inventario</a>. Y cuando el cliente ya pagó, lo que sigue es que regrese: la <a href="/app-de-fidelizacion-de-clientes/">app de fidelización de clientes</a>.</p>
+  </Fragment>
+</Guia>

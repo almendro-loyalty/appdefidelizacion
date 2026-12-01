@@ -1,0 +1,41 @@
+---
+import Base from './Base.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd, GUIAS } from '../data/site';
+interface Props {
+  title: string; description: string; path: string; n: number; carpeta: string; h1: string;
+  pasosTitulo: string; pasos: { name: string; text: string }[];
+  faq: { q: string; a: string }[];
+  sticky?: boolean;
+}
+const { title, description, path, n, carpeta, h1, pasosTitulo, pasos, faq, sticky = false } = Astro.props;
+const migas = [{ name: 'Inicio', path: '/' }, { name: carpeta, path }];
+const g = GUIAS.find((x) => x.href === path)!;
+---
+<Base title={title} description={description} path={path} sticky={sticky} ld={[breadcrumbLd(migas), howToLd(pasosTitulo, pasos), faqLd(faq)]}>
+  <div class="hoja">
+    <Migas items={migas} />
+    <div class="cab">
+      <span class="ico grande" aria-hidden="true">{g.ic.map((c) => <i class={c}></i>)}<span class="globito">{n}</span></span>
+      <div>
+        <p class="kicker">Carpeta «{carpeta}» · guía {n} de 5</p>
+        <h1>{h1}</h1>
+      </div>
+    </div>
+    <slot name="lead" />
+    <slot name="arriba" />
+    <article class="prosa">
+      <slot />
+      <h2 id="pasos">{pasosTitulo}</h2>
+      <ol class="pasos-g">
+        {pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}
+      </ol>
+      <slot name="despues" />
+      <h2>Preguntas frecuentes</h2>
+      {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </article>
+    <slot name="abajo" />
+    <Sigue path={path} />
+  </div>
+</Base>

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Sobre nosotros', path: '/sobre-nosotros/' }];
+---
+<Base
+  title="Sobre nosotros · Pantalla de Inicio"
+  description="Quién hace Pantalla de Inicio, cómo escribimos las guías de apps para negocios pequeños y cómo hacemos las recomendaciones."
+  path="/sobre-nosotros/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <div class="hoja">
+    <Migas items={migas} />
+    <h1>Quiénes somos</h1>
+    <article class="prosa">
+      <p>Pantalla de Inicio es un sitio hecho por un equipo editorial que escribe para emprendedores de América Latina que llevan el negocio desde el celular: el puesto, el salón, la tienda, la repostería que vende por mensaje. Lo pensamos como tu pantalla de inicio: una carpeta por tarea y, en cada una, lo que tiene que traer la app antes de que la instales.</p>
+      <p class="propiedad"></p>
+      <h2>Qué encuentras aquí</h2>
+      <ul>
+        <li><a href="/">Arma tu pantalla</a>: una herramienta que ordena tus carpetas según cómo atiendes y te dice qué revisar en cada una.</li>
+        <li>Guías por carpeta: <a href="/apps-para-cobrar/">cobrar</a>, <a href="/apps-para-agendar-citas/">agendar citas</a>, <a href="/apps-para-inventario/">inventario</a>, <a href="/apps-para-redes-sociales-de-negocio/">redes sociales</a> y <a href="/app-de-fidelizacion-de-clientes/">que tus clientes vuelvan</a>.</li>
+      </ul>
+      <h2>Cómo escribimos</h2>
+      <ul>
+        <li><b>No inventamos datos.</b> No publicamos precios, comisiones ni cifras de apps de terceros. Te decimos cómo averiguarlos tú: pedirlos por escrito, leer los términos y hacer la cuenta con tus números.</li>
+        <li><b>Los números de ejemplo son cuentas</b>, marcadas como ejemplo, para que las repitas en tu moneda.</li>
+        <li><b>No nombramos apps en las guías.</b> Hablamos de tareas y de lo que tiene que traer una app, no de marcas.</li>
+      </ul>
+      <h2>Cómo hacemos las recomendaciones</h2>
+      <p>En la carpeta «Que vuelvan» recomendamos una herramienta. La nombramos, contamos también lo que no tiene y marcamos el enlace como patrocinado. Las guías y la herramienta sirven aunque nunca uses lo que recomendamos.</p>
+      <h2>Contacto</h2>
+      <p>¿Ves un error o quieres que agreguemos una carpeta? Escríbenos a <a href="mailto:hola@appdefidelizacion.com">hola@appdefidelizacion.com</a>. También puedes leer nuestra <a href="/privacidad/">política de privacidad</a>.</p>
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,17 @@
+# Pantalla de Inicio
+
+> Guías en español para emprendedores de América Latina que llevan su negocio desde el celular: qué tiene que traer una app para cobrar, para agendar citas, para inventario, para redes sociales de negocio y para que los clientes vuelvan. Ordenadas por tarea, como carpetas de una pantalla de inicio. Sin precios de terceros y sin nombrar apps. La herramienta «Arma tu pantalla» corre en el navegador y no guarda datos.
+
+## Herramienta
+- [Arma tu pantalla](https://appdefidelizacion.com/): eliges tareas, cómo atiendes y quién usa el celular → carpetas con lo que tiene que traer la app de cada una.
+
+## Guías
+- [Apps para cobrar](https://appdefidelizacion.com/apps-para-cobrar/): link de pago, QR, lector o transferencia; comisiones, depósitos y seguridad.
+- [Apps para agendar citas](https://appdefidelizacion.com/apps-para-agendar-citas/): link para apartar, recordatorios, cancelaciones y agenda por persona.
+- [Apps para inventario](https://appdefidelizacion.com/apps-para-inventario/): escaneo con la cámara, mínimos, conteos y variantes.
+- [Apps para redes sociales de negocio](https://appdefidelizacion.com/apps-para-redes-sociales-de-negocio/): editar, diseñar, programar y contestar mensajes.
+- [App de fidelización de clientes](https://appdefidelizacion.com/app-de-fidelizacion-de-clientes/): tarjeta en el celular sin descargar nada; recomendamos la tarjeta de lealtad digital Almendro.
+
+## Otros
+- [Sobre nosotros](https://appdefidelizacion.com/sobre-nosotros/)
+- [Privacidad](https://appdefidelizacion.com/privacidad/)

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Privacidad', path: '/privacidad/' }];
+---
+<Base
+  title="Privacidad · Pantalla de Inicio"
+  description="Política de privacidad de Pantalla de Inicio: la herramienta para armar tu pantalla corre en tu navegador y no guarda lo que marcas."
+  path="/privacidad/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <div class="hoja">
+    <Migas items={migas} />
+    <h1>Política de privacidad</h1>
+    <article class="prosa">
+      <p>Corta y clara. Última actualización: 1 de diciembre de 2026.</p>
+      <h2>La herramienta no guarda nada</h2>
+      <p>Lo que marcas en <a href="/">arma tu pantalla</a> y en las listas de las guías se procesa en tu navegador. No se manda a ningún servidor y no lo guardamos. Cuando cierras la página, se borra.</p>
+      <h2>Qué no hacemos</h2>
+      <ul>
+        <li>No pedimos registro ni correo para usar el sitio.</li>
+        <li>No usamos cookies propias.</li>
+        <li>No vendemos ni compartimos datos personales.</li>
+      </ul>
+      <h2>Datos técnicos</h2>
+      <p>Como cualquier sitio web, el servidor que entrega estas páginas puede registrar datos técnicos de cada visita (dirección IP, navegador, página pedida) para funcionar y protegerse de abusos. Si más adelante sumamos una herramienta de medición de visitas, lo diremos aquí antes de activarla.</p>
+      <h2>Enlaces a otros sitios</h2>
+      <p>Algunas páginas enlazan a otros sitios, como el de la tarjeta de lealtad digital que recomendamos en la <a href="/app-de-fidelizacion-de-clientes/">app de fidelización de clientes</a>. Esos sitios tienen su propia política de privacidad.</p>
+      <h2>Contacto</h2>
+      <p>Para cualquier duda sobre privacidad, escríbenos a <a href="mailto:hola@appdefidelizacion.com">hola@appdefidelizacion.com</a>. También puedes leer <a href="/sobre-nosotros/">quiénes somos</a>.</p>
+    </article>
+  </div>
+</Base>

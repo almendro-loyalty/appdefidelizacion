@@ -1,0 +1,97 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Lista from '../components/Lista.astro';
+const pasos = [
+  { name: 'Elige tus 30 productos estrella', text: 'No empieces con todo. Elige los productos que más vendes y los que más dinero te dejan quieto en el estante.' },
+  { name: 'Cuéntalos de verdad', text: 'Cuenta esos productos con la mano, un día de poco movimiento. Ese es tu punto de partida.' },
+  { name: 'Cárgalos con la cámara', text: 'En la app de prueba, da de alta esos productos escaneando su código o tomando una foto. Mide cuánto tardas.' },
+  { name: 'Pon el mínimo de cada uno', text: 'Decide con cuántas unidades vuelves a pedir y escríbelo en cada producto.' },
+  { name: 'Vende y mira cómo baja', text: 'Registra ventas durante unos días y revisa que las existencias bajen solas, sin que tú las restes.' },
+  { name: 'Haz un conteo sorpresa', text: 'A mitad de semana, cuenta cinco productos y compara con la app. Si no coincide, ajusta y anota por qué.' },
+  { name: 'Exporta la lista', text: 'Descarga tus productos y existencias a una hoja de cálculo. Si sale completa, ya sabes que tus datos son tuyos.' },
+];
+const faq = [
+  { q: '¿Se puede llevar el inventario solo con el celular?', a: 'Sí, para muchos negocios pequeños. La cámara sirve para escanear códigos y la app guarda todo. Revisa que funcione sin señal si tu bodega no tiene buena cobertura.' },
+  { q: '¿Qué hago si mis productos no tienen código de barras?', a: 'Busca una app que te deje crear códigos propios e imprimir etiquetas, o que te deje buscar por foto y por nombre.' },
+  { q: '¿Cada cuánto cuento?', a: 'Muchos dueños cuentan poco y seguido: unos cuantos productos cada semana, los que más se venden o más se pierden. Lo importante es ajustar cada diferencia con su motivo.' },
+  { q: '¿Una hoja de cálculo no basta?', a: 'Para pocos productos, puede bastar. Deja de alcanzar cuando tienes que restar cada venta a mano y el conteo nunca coincide con la hoja.' },
+];
+---
+<Guia
+  title="Apps para inventario: controla tu mercancía"
+  description="Apps para inventario desde el celular: escanea con la cámara, alertas de mínimo, conteos y ventas que descuentan solas. Qué revisar antes de usar una."
+  path="/apps-para-inventario/"
+  n={3}
+  carpeta="Inventario"
+  h1="Apps para inventario: sabe qué tienes sin contar a cada rato"
+  pasosTitulo="Cómo probar una app para inventario en una semana"
+  pasos={pasos}
+  faq={faq}
+>
+  <p slot="lead" class="lead">El cliente pide algo, vas a buscarlo y… se acabó. O al revés: tienes cajas de algo que nadie compra. Una app para inventario te dice qué tienes, qué se va a acabar y qué está quieto, desde el celular.</p>
+
+  <h2>Qué hace una app para inventario</h2>
+  <p>Lleva la cuenta de tu mercancía. Suma lo que entra cuando compras, resta lo que sale cuando vendes y te deja corregir cuando el conteo con la mano no coincide. Con esa cuenta al día, te avisa cuando un producto llega al mínimo y te enseña qué productos llevan tiempo sin moverse.</p>
+  <p>La diferencia de llevarlo en el celular es que la cámara se vuelve tu lector: escaneas un código y aparece el producto. Y como el celular está siempre contigo, puedes revisar existencias desde la bodega, desde el proveedor o desde tu casa.</p>
+
+  <h2>Qué revisar antes de instalar</h2>
+  <Lista items={[
+    { t: 'Escaneo con la cámara.', d: 'Que lea códigos de barras sin un aparato extra y que encuentre el producto rápido.' },
+    { t: 'Ventas que descuentan solas.', d: 'Que cada venta baje la existencia, ya sea desde la misma app o conectada a tu app de cobro.' },
+    { t: 'Alerta de mínimo.', d: 'Que puedas poner un mínimo por producto y te avise al llegar a él.' },
+    { t: 'Funciona sin señal.', d: 'Que puedas contar en la bodega sin internet y que se ponga al día después.' },
+    { t: 'Ajustes con motivo.', d: 'Merma, error, faltante, regalo: con fecha y quién lo hizo.' },
+    { t: 'Variantes.', d: 'Talla, color, sabor o presentación sin crear un producto por cada una.' },
+    { t: 'Costo de lo que compras.', d: 'Para saber cuánto dinero tienes en mercancía y cuánto te deja cada venta.' },
+    { t: 'Exportar e importar.', d: 'Que cargues tu lista desde una hoja de cálculo y la descargues igual.' },
+  ]} />
+
+  <h2>Las tres pantallas que vas a usar más</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Pantalla</th><th>Para qué</th><th>Cuándo la abres</th></tr></thead>
+    <tbody>
+      <tr><td>Por acabarse</td><td>Lista de productos en el mínimo o por debajo.</td><td>Antes de hacer el pedido al proveedor.</td></tr>
+      <tr><td>Sin movimiento</td><td>Lo que no se ha vendido en un tiempo.</td><td>Una vez al mes, para decidir qué promover o dejar de pedir.</td></tr>
+      <tr><td>Ajustes</td><td>Todas las correcciones con su motivo.</td><td>Cuando algo no cuadra y quieres saber por qué.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Si una app no tiene estas tres pantallas de forma clara, vas a terminar exportando todo a una hoja de cálculo para entenderlo. Y para eso no necesitabas la app.</p>
+
+  <h2>Cómo poner el mínimo sin adivinar</h2>
+  <p>El mínimo es cuántas unidades te tienen que quedar cuando pides, para no quedarte sin producto mientras llega el pedido.</p>
+  <p><b>Mínimo = lo que vendes al día × días que tarda tu proveedor + unos días de colchón.</b></p>
+  <p class="nota-ej">Ejemplo con números inventados:</p>
+  <p>Vendes 4 al día, tu proveedor tarda 5 días y quieres 2 días de colchón: 4 × 5 + 4 × 2 = 28. Cuando la app marque 28, pides. Si tus ventas suben en temporada, sube el mínimo; si bajan, bájalo.</p>
+
+  <h2>Qué cambia según tu negocio</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Negocio</th><th>Lo que más pesa</th></tr></thead>
+    <tbody>
+      <tr><td>Ropa, calzado o accesorios</td><td>Variantes de talla y color, y fotos para encontrar rápido.</td></tr>
+      <tr><td>Tienda de barrio o de alimentos</td><td>Muchos productos con código y fechas de caducidad.</td></tr>
+      <tr><td>Comida o repostería</td><td>Ingredientes por receta: vender un postre descuenta harina, huevo y empaque.</td></tr>
+      <tr><td>Salón, estudio o taller</td><td>Insumos que se gastan en cada servicio.</td></tr>
+      <tr><td>Venta en línea y en local</td><td>Una sola existencia para los dos canales, para no vender dos veces lo mismo.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Un conteo rápido cada semana</h2>
+  <p>No hace falta cerrar el negocio para contar. Elige un día tranquilo y cuenta solo diez productos: los que más vendes y los que más se pierden. Compara con la app y ajusta cada diferencia con su motivo. Cada semana elige otros diez, así en pocas semanas habrás revisado todo sin perder una tarde completa. Si un mismo producto se descuadra seguido, ahí hay algo que mirar: una venta que no se registra, una merma que nadie anota o un error al recibir la mercancía.</p>
+
+  <h2>Errores que vemos seguido</h2>
+  <ul>
+    <li><b>Cargar todo el primer día.</b> Empieza con tus productos estrella; los demás, poco a poco.</li>
+    <li><b>Cargar sin contar.</b> Si el número inicial está mal, todo lo que sigue estará mal.</li>
+    <li><b>Corregir sin motivo.</b> Si ajustas sin decir por qué, nunca sabrás si fue merma, error o faltante.</li>
+    <li><b>Una variante, un producto.</b> Crear «camiseta roja M» y «camiseta roja G» como productos separados te deja con listas imposibles.</li>
+    <li><b>Olvidar lo que no se vende.</b> Ese reporte te dice dónde está tu dinero quieto.</li>
+  </ul>
+
+  <h2>Qué hacer con lo que no se mueve</h2>
+  <p>Cuando la app te muestre productos sin movimiento, no los rebajes de inmediato. Primero pregúntate si están a la vista. Después, si el mínimo te sigue haciendo pedir algo que no sale. Y por último, si puedes convertirlos en algo: un paquete, un regalo para tus clientes frecuentes o una promoción de fin de mes. Mercancía quieta es dinero quieto; moverla también es vender.</p>
+
+  <Fragment slot="despues">
+    <h2>La carpeta de al lado</h2>
+    <p>Para que cada venta descuente sola, tu inventario tiene que hablar con tus <a href="/apps-para-cobrar/">apps para cobrar</a>. Para mover lo que no se vende, ayúdate de tus <a href="/apps-para-redes-sociales-de-negocio/">apps para redes sociales de negocio</a>. Y si quieres que el cliente que vino por algo vuelva por más, abre la <a href="/app-de-fidelizacion-de-clientes/">app de fidelización de clientes</a>.</p>
+  </Fragment>
+</Guia>

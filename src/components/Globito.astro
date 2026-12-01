@@ -1,0 +1,6 @@
+---
+// Firma de la marca: globito de notificación con el número de la guía.
+interface Props { n: number | string; label?: string }
+const { n, label } = Astro.props;
+---
+<span class="globito" aria-label={label ?? `Guía ${n}`}>{n}</span>
