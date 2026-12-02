@@ -23,11 +23,44 @@ const hero = GUIAS.filter((g) => g.n !== 4);
 >
   <section class="hero">
     <div class="hero-in">
-      <div class="txt">
+      <div class="txt h-a">
         <p class="kicker">Tu negocio cabe en una pantalla</p>
         <h1>Apps para negocios pequeños, ordenadas por lo que necesitas hacer</h1>
+        <p class="frase">Marca qué haces en tu negocio y armamos tus carpetas por tarea.</p>
+        <a class="btn btn-heroe" href="#arma">Arma tu pantalla</a>
+      </div>
+      <section class="tool h-t" id="arma" aria-labelledby="arma-h">
+        <p class="pasos-l"><span><b>1</b> Marca qué haces ·</span> <span><b>2</b> Arma tu pantalla ·</span> <span><b>3</b> Abre cada carpeta</span></p>
+        <h2 id="arma-h">Arma tu pantalla</h2>
+        <form id="fp" novalidate>
+          <fieldset>
+            <legend>¿Qué haces desde el celular?</legend>
+            <div class="ops">{tareas.map((t) => <label class="op"><input type="checkbox" name="t" value={t.k} checked><span>{t.n}</span></label>)}</div>
+          </fieldset>
+          <fieldset>
+            <legend>¿Cómo atiendes?</legend>
+            <div class="ops">{modos.map((t, i) => <label class="op"><input type="radio" name="modo" value={t.k} checked={i === 0}><span>{t.n}</span></label>)}</div>
+          </fieldset>
+          <fieldset>
+            <legend>¿Quién usa el celular del negocio?</legend>
+            <div class="ops">{quien.map((t, i) => <label class="op"><input type="radio" name="quien" value={t.k} checked={i === 0}><span>{t.n}</span></label>)}</div>
+          </fieldset>
+          <button type="submit" class="btn">Arma mi pantalla</button>
+        </form>
+        <p class="tool-nota">Marca qué haces desde el celular, cómo atiendes y quién lo usa. Te armamos las carpetas con lo que tiene que traer la app de cada una. Toca una carpeta para abrirla. Todo corre en tu navegador: no guardamos nada.</p>
+        <div id="res" hidden aria-live="polite">
+          <p class="res-t" id="r-t"></p>
+          <div class="t-grid">
+            <div class="tel">
+              <div class="tel-bar" aria-hidden="true"><span>9:41</span><span>● ● ●</span></div>
+              <div class="tel-grid" id="r-tel"></div>
+            </div>
+            <div class="abierta" id="r-ab"></div>
+          </div>
+        </div>
+      </section>
+      <div class="txt h-b">
         <p>Cobrar, agendar, contar lo que tienes, publicar y lograr que tus clientes vuelvan. Ordena tu celular por carpetas, como tu pantalla de inicio, y revisa en cada una qué tiene que traer la app antes de instalarla. Sin precios de terceros y sin vender ninguna marca.</p>
-        <a class="btn" href="#arma">Arma tu pantalla</a>
       </div>
       <div class="tel" aria-label="Pantalla de ejemplo con cuatro carpetas">
         <div class="tel-bar" aria-hidden="true"><span>9:41</span><span>● ● ●</span></div>
@@ -44,37 +77,7 @@ const hero = GUIAS.filter((g) => g.n !== 4);
     </div>
   </section>
 
-  <section class="tool" id="arma" aria-labelledby="arma-h">
-    <h2 id="arma-h">Arma tu pantalla</h2>
-    <p>Marca qué haces desde el celular, cómo atiendes y quién lo usa. Te armamos las carpetas con lo que tiene que traer la app de cada una. Toca una carpeta para abrirla. Todo corre en tu navegador: no guardamos nada.</p>
-    <form id="fp" novalidate>
-      <fieldset>
-        <legend>¿Qué haces desde el celular?</legend>
-        <div class="ops">{tareas.map((t) => <label class="op"><input type="checkbox" name="t" value={t.k} checked><span>{t.n}</span></label>)}</div>
-      </fieldset>
-      <fieldset>
-        <legend>¿Cómo atiendes?</legend>
-        <div class="ops">{modos.map((t, i) => <label class="op"><input type="radio" name="modo" value={t.k} checked={i === 0}><span>{t.n}</span></label>)}</div>
-      </fieldset>
-      <fieldset>
-        <legend>¿Quién usa el celular del negocio?</legend>
-        <div class="ops">{quien.map((t, i) => <label class="op"><input type="radio" name="quien" value={t.k} checked={i === 0}><span>{t.n}</span></label>)}</div>
-      </fieldset>
-      <button type="submit" class="btn">Arma mi pantalla</button>
-    </form>
-    <div id="res" hidden aria-live="polite">
-      <p class="res-t" id="r-t"></p>
-      <div class="t-grid">
-        <div class="tel">
-          <div class="tel-bar" aria-hidden="true"><span>9:41</span><span>● ● ●</span></div>
-          <div class="tel-grid" id="r-tel"></div>
-        </div>
-        <div class="abierta" id="r-ab"></div>
-      </div>
-    </div>
-  </section>
-
-  <Transicion campaign="arma-tu-pantalla" titulo="La carpeta «Que vuelvan», resuelta en el celular de tu cliente" id="transicion" oculto>
+  <Transicion titulo="La carpeta «Que vuelvan», resuelta en el celular de tu cliente" id="transicion" oculto>
     <p slot="dato" class="dato" id="t-dato"></p>
   </Transicion>
 
@@ -98,7 +101,7 @@ const hero = GUIAS.filter((g) => g.n !== 4);
     <p>¿Por dónde empiezo? Si todavía cobras con efectivo y transferencias anotadas en una libreta, empieza por <a href="/apps-para-cobrar/">apps para cobrar</a>. Si tu negocio vive de citas, por <a href="/apps-para-agendar-citas/">apps para agendar citas</a>. Y si ya vendes bien y lo que quieres es que el cliente regrese, ve directo a la <a href="/app-de-fidelizacion-de-clientes/">app de fidelización de clientes</a>.</p>
   </article>
 
-  <Almendro campaign="home" />
+  <Almendro />
 </Base>
 
 <script>
@@ -153,6 +156,7 @@ function armar(e?: Event) {
     ? `Tu carpeta «Que vuelvan» tiene ${sel['/app-de-fidelizacion-de-clientes/'].length} cosas que revisar. Tres no las puede hacer una tarjeta de papel: vivir en el celular, ver quién vuelve y mandar una notificación.`
     : 'Tu pantalla no tiene la carpeta «Que vuelvan». Es la que hace que el cliente que ya te compró regrese. Si un día la agregas, esto es lo que conviene revisar:';
   trans.hidden = false;
+  document.dispatchEvent(new CustomEvent('alm:resultado'));
   if (e) res.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 f.addEventListener('submit', armar);
