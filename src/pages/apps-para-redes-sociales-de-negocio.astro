@@ -1,6 +1,7 @@
 ---
 import Guia from '../layouts/Guia.astro';
 import Lista from '../components/Lista.astro';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const pasos = [
   { name: 'Elige una o dos redes', text: 'Quédate con las redes donde ya te buscan tus clientes. Es mejor publicar bien en una que mal en cuatro.' },
   { name: 'Arma tu kit de tres apps', text: 'Una para editar fotos y videos, una para diseñar textos e imágenes y, si la necesitas, una para programar. Prueba cada una con una publicación real.' },
@@ -70,4 +71,5 @@ const faq = [
     <h2>La carpeta de al lado</h2>
     <p>Tus redes son la puerta; lo que pasa después vive en otras carpetas. Pon en tu perfil el link de tus <a href="/apps-para-agendar-citas/">apps para agendar citas</a> o de tus <a href="/apps-para-cobrar/">apps para cobrar</a>. Y al cliente que llegó por una publicación, dale una razón para volver con la <a href="/app-de-fidelizacion-de-clientes/">app de fidelización de clientes</a>.</p>
   </Fragment>
+  <BloqueGuia slot="abajo" tema="redes sociales" ruta="/apps-para-redes-sociales-de-negocio/" />
 </Guia>

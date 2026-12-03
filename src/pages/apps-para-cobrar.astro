@@ -1,6 +1,7 @@
 ---
 import Guia from '../layouts/Guia.astro';
 import Lista from '../components/Lista.astro';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const pasos = [
   { name: 'Anota cómo te pagan hoy', text: 'Durante una semana, apunta cuántos cobros recibes en efectivo, por transferencia y con tarjeta. Así sabes qué forma de cobro necesita resolver la app.' },
   { name: 'Pide la lista de costos por escrito', text: 'A cada opción pídele, por escrito, la comisión por cobro, los cargos fijos, el costo del lector si lo hay y en cuántos días llega el dinero.' },
@@ -102,4 +103,5 @@ const faq = [
     <h2>La carpeta de al lado</h2>
     <p>Si cobras anticipos, tu app para cobrar trabaja junto con tus <a href="/apps-para-agendar-citas/">apps para agendar citas</a>. Si vendes productos, cada cobro debería bajar tus existencias: lee <a href="/apps-para-inventario/">apps para inventario</a>. Y cuando el cliente ya pagó, lo que sigue es que regrese: la <a href="/app-de-fidelizacion-de-clientes/">app de fidelización de clientes</a>.</p>
   </Fragment>
+  <BloqueGuia slot="abajo" tema="cobrar" ruta="/apps-para-cobrar/" />
 </Guia>

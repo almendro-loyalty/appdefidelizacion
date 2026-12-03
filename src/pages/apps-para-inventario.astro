@@ -1,6 +1,7 @@
 ---
 import Guia from '../layouts/Guia.astro';
 import Lista from '../components/Lista.astro';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const pasos = [
   { name: 'Elige tus 30 productos estrella', text: 'No empieces con todo. Elige los productos que más vendes y los que más dinero te dejan quieto en el estante.' },
   { name: 'Cuéntalos de verdad', text: 'Cuenta esos productos con la mano, un día de poco movimiento. Ese es tu punto de partida.' },
@@ -94,4 +95,5 @@ const faq = [
     <h2>La carpeta de al lado</h2>
     <p>Para que cada venta descuente sola, tu inventario tiene que hablar con tus <a href="/apps-para-cobrar/">apps para cobrar</a>. Para mover lo que no se vende, ayúdate de tus <a href="/apps-para-redes-sociales-de-negocio/">apps para redes sociales de negocio</a>. Y si quieres que el cliente que vino por algo vuelva por más, abre la <a href="/app-de-fidelizacion-de-clientes/">app de fidelización de clientes</a>.</p>
   </Fragment>
+  <BloqueGuia slot="abajo" tema="inventario" ruta="/apps-para-inventario/" />
 </Guia>
